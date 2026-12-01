@@ -1,6 +1,6 @@
 # 머신봇 상세 메이커 mini
 
-제품 사진을 올리면 쿠팡·스마트스토어에 바로 쓸 썸네일, 누끼컷, 연출컷, 기능 설명 컷, 상세페이지까지 만들어 주는 ChatGPT · Codex 플러그인입니다. 머신봇 상세 메이커의 공개 버전이에요.
+제품 사진을 올리면 쿠팡·스마트스토어에 바로 쓸 썸네일, 누끼컷, 연출컷, 기능 설명 컷, 상세페이지까지 만들어 주는 ChatGPT · Codex · Claude Code 플러그인입니다. 머신봇 상세 메이커의 공개 버전이에요.
 
 > **정식 버전 머신봇 상세 메이커**는 고객이 살 이유를 먼저 설계하고, 장면 구성과 구매 결정 FAQ까지 맞춰서 만듭니다. 정식 버전은 격차에서 받는 머신 이커머스 코드 Standard(이커머스의 정석 수강생용)·Pro(이커머스의 정석 BLACK 수강생용) 에디션에 들어 있습니다. mini는 지금 무료로 사용할 수 있어요. → [격차 · 이커머스의 정석 — 김머신](https://www.gykcha.com/html/class_detail.php?it_id=1673617370)
 
@@ -22,7 +22,7 @@
 
 ## 설치
 
-플러그인을 지원하는 ChatGPT 데스크톱 앱의 로컬 작업 환경과 Codex에서 설치합니다. 아래 방법 중 하나를 사용하세요. [공식 플러그인 설치 문서](https://developers.openai.com/plugins/build/plugins)를 기준으로 구성했습니다.
+플러그인을 지원하는 ChatGPT 데스크톱 앱의 로컬 작업 환경, Codex, Claude Code에서 설치합니다. 이 저장소 하나에 Codex가 읽는 `.agents/plugins/marketplace.json`과 Claude Code가 읽는 `.claude-plugin/marketplace.json`이 함께 있어서, 두 호스트 모두 마켓플레이스 이름 `machinebot-public`, 플러그인 이름 `machinebot-sangse-maker-mini`로 설치합니다. 아래 방법 중 하나를 사용하세요. [공식 플러그인 설치 문서](https://developers.openai.com/plugins/build/plugins)를 기준으로 구성했습니다.
 
 ### 방법 1. 명령어 한 줄 (Codex CLI가 있을 때)
 
@@ -59,6 +59,16 @@ codex plugin marketplace add techtreecoltd/machinebot-sangse-maker-mini
 
 4. ChatGPT 데스크톱 앱을 다시 열고 플러그인 디렉터리에서 설치합니다.
 
+### 방법 3. Claude Code
+
+```bash
+claude plugin marketplace add techtreecoltd/machinebot-sangse-maker-mini
+claude plugin install machinebot-sangse-maker-mini@machinebot-public
+claude plugin list
+```
+
+설치한 뒤 Claude Code를 다시 시작해야 스킬이 보입니다. 저장소를 내려받아 압축을 푼 폴더가 있으면 첫 줄의 주소 대신 그 폴더 경로를 넣어도 됩니다. Claude Code에는 내장 이미지 생성 기능이 없어서, 이미지 생성 도구를 따로 연결하지 않았다면 프롬프트와 구성표까지만 만들어 줍니다.
+
 ## 사용하기
 
 **ChatGPT:** 새 채팅에서 `@`를 입력하고 **머신봇 상세 메이커 mini**를 고른 뒤, 제품 사진과 함께 요청합니다.
@@ -71,6 +81,12 @@ codex plugin marketplace add techtreecoltd/machinebot-sangse-maker-mini
 
 ```text
 $machinebot-sangse-maker-mini 이 제품으로 상세페이지 6장 만들어 줘
+```
+
+**Claude Code:** 평소 말로 요청하면 스킬 설명을 보고 알맞은 스킬을 고릅니다. 빠지면 요청에 스킬 이름을 함께 적습니다.
+
+```text
+machinebot-sangse-maker-mini로 이 제품 상세페이지 6장 만들어 줘
 ```
 
 제품 정면 사진, 제품명, 꼭 넣고 싶은 특징이나 문구를 함께 주면 결과가 좋아집니다.
@@ -105,11 +121,11 @@ $machinebot-sangse-maker-mini 이 제품으로 상세페이지 6장 만들어 �
 
 ### 상시 연결 (권장)
 
-설정을 지원하는 호스트에서는 설치 후 안내를 따르거나, `$machinebot-mini-setup 상시 연결 켜 줘`라고 요청하세요. 동의 후 Codex 전역 지침 파일(기본 `~/.codex/AGENTS.md`, `AGENTS.override.md`가 있으면 그 파일)에 짧은 연결 블록을 추가합니다. 적용되는 로컬 작업 환경의 새 대화에서 사용하며, ChatGPT 웹·모바일 전체에 적용되는 설정은 아닙니다. 끄려면 "상시 연결 해제"라고 요청하세요.
+설정을 지원하는 호스트에서는 설치 후 안내를 따르거나, `$machinebot-mini-setup 상시 연결 켜 줘`(Claude Code에서는 "machinebot-mini-setup으로 상시 연결 켜 줘")라고 요청하세요. 동의 후 지금 쓰는 호스트의 전역 지침 파일에 짧은 연결 블록을 추가합니다. Codex는 `~/.codex/AGENTS.md`(`CODEX_HOME`이 있으면 그 폴더, `AGENTS.override.md`가 있으면 그 파일), Claude Code는 `~/.claude/CLAUDE.md`(`CLAUDE_CONFIG_DIR`이 있으면 그 폴더)입니다. 적용되는 로컬 작업 환경의 새 대화에서 사용하며, ChatGPT 웹·모바일 전체에 적용되는 설정은 아닙니다. 끄려면 "상시 연결 해제"라고 요청하세요.
 
 ### 호출률 점검
 
-실제 Codex에 요청 문장 12개를 넣고, 모델이 어떤 스킬을 열었는지로 자동 호출 여부를 판정합니다. 결과는 [validation/trigger-eval-latest.md](validation/trigger-eval-latest.md)에 저장됩니다.
+실제 Codex에 요청 문장 12개를 넣고, 모델이 어떤 스킬을 열었는지로 자동 호출 여부를 판정합니다. 결과는 [validation/trigger-eval-latest.md](validation/trigger-eval-latest.md)에 저장됩니다. Claude Code의 호출률은 측정하지 않았습니다.
 
 ```bash
 python scripts/trigger_eval.py
@@ -152,7 +168,7 @@ python scripts/trigger_eval.py
 
 ## 공개 배포 상태
 
-mini 1.1.1은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했으며, ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집과 수강생 자동 인증은 아직 연동하지 않았습니다.
+mini 1.1.2는 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex와 Claude Code의 격리 설치를 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집과 수강생 자동 인증은 아직 연동하지 않았습니다.
 
 ## 업데이트와 삭제
 
@@ -161,16 +177,28 @@ codex plugin marketplace upgrade machinebot-public
 codex plugin marketplace remove machinebot-public
 ```
 
+Claude Code:
+
+```bash
+claude plugin marketplace update machinebot-public
+claude plugin update machinebot-sangse-maker-mini@machinebot-public
+claude plugin uninstall machinebot-sangse-maker-mini@machinebot-public
+```
+
+앞의 두 줄이 업데이트, 마지막 줄이 삭제입니다. 업데이트한 뒤에는 Claude Code를 다시 시작합니다.
+
 직접 복사한 경우에는 폴더를 새 버전으로 바꾸고 앱을 다시 엽니다.
 
 ## 폴더 구조
 
 ```text
 .
-├─ .agents/plugins/marketplace.json   # 설치용 마켓플레이스
+├─ .agents/plugins/marketplace.json   # Codex 설치용 마켓플레이스
+├─ .claude-plugin/marketplace.json    # Claude Code 설치용 마켓플레이스 (자동 생성)
 ├─ plugins/machinebot-sangse-maker-mini/
 │  ├─ plugin.json                     # 플러그인 정보
 │  ├─ .codex-plugin/plugin.json       # 이전 버전 앱 호환용 (자동 생성)
+│  ├─ .claude-plugin/plugin.json      # Claude Code용 (자동 생성)
 │  ├─ assets/logo.png
 │  └─ skills/
 │     ├─ machinebot-sangse-maker-mini/   # 시작 창구 + 공통 참고 문서(references/)

@@ -1,0 +1,18 @@
+{
+  "name": "machinebot-sangse-maker-mini",
+  "version": "1.1.2",
+  "description": "제품 사진으로 썸네일, 누끼, 연출컷, 기능 설명 컷, 상세페이지를 만드는 머신봇 상세 메이커의 공개 버전입니다.",
+  "author": {
+    "name": "김머신",
+    "url": "https://github.com/techtreecoltd"
+  },
+  "homepage": "https://github.com/techtreecoltd/machinebot-sangse-maker-mini",
+  "repository": "https://github.com/techtreecoltd/machinebot-sangse-maker-mini",
+  "keywords": [
+    "ecommerce",
+    "product-image",
+    "detail-page",
+    "thumbnail",
+    "korean-commerce"
+  ]
+}

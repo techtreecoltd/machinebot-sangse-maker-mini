@@ -112,9 +112,39 @@ def write_compat(plugin_dir: Path, manifest: dict):
     onboarding = manifest["extensions"]["com.openai"].get("onboardingSkill")
     if onboarding:
         compat["extensions"] = {"com.openai": {"onboardingSkill": onboarding}}
-    out = plugin_dir / ".codex-plugin" / "plugin.json"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(compat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json(plugin_dir / ".codex-plugin" / "plugin.json", compat)
+
+
+def write_json(path: Path, value: dict):
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def write_claude_code(plugin_dir: Path, manifest: dict):
+    """Claude Code 매니페스트 두 개를 plugin.json 과 Codex 마켓플레이스에서 만든다.
+
+    Claude Code 는 .claude-plugin/ 만 읽고 Codex 는 .agents/ 와 .codex-plugin/ 을 읽는다. 저장소 하나를
+    두 호스트가 같은 마켓플레이스 이름·플러그인 이름·버전으로 설치하게 하려고, 손으로 고치지 않고 여기서 만든다.
+    """
+    keys = ("name", "version", "description", "author", "homepage", "repository", "license", "keywords")
+    write_json(plugin_dir / ".claude-plugin" / "plugin.json", {k: manifest[k] for k in keys if k in manifest})
+    codex_market = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
+    ui = manifest["extensions"]["com.openai"]["interface"]
+    write_json(ROOT / ".claude-plugin" / "marketplace.json", {
+        "name": codex_market["name"],
+        "owner": manifest["author"],
+        "description": ui["shortDescription"],
+        "plugins": [{"name": entry["name"], "source": entry["source"]["path"],
+                     "description": manifest["description"], "version": manifest["version"]}
+                    for entry in codex_market["plugins"]],
+    })
+
+
+def check_claude_code(plugin_dir: Path, manifest: dict):
+    claude = json.loads((plugin_dir / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    for key in ("name", "version", "description"):
+        if claude.get(key) != manifest.get(key):
+            err(f".claude-plugin/plugin.json: {key}가 plugin.json과 다름")
 
 
 def check_marketplace():
@@ -145,6 +175,7 @@ def main():
         sys.exit(1)
 
     write_compat(plugin_dir, manifest)
+    write_claude_code(plugin_dir, manifest)
     name, version = manifest["name"], manifest["version"]
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
@@ -161,6 +192,7 @@ def main():
     with zipfile.ZipFile(zip_path) as z:
         z.extractall(check_dir)
     check_plugin(check_dir / name)
+    check_claude_code(check_dir / name, manifest)
     check_links(check_dir / name, warn=False)
     shutil.rmtree(check_dir, ignore_errors=True)
     if errors:

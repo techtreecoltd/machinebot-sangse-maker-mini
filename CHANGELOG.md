@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.1.2 — 2026-12-01
+
+- Claude Code 설치: `scripts/build.py`가 `plugin.json`과 Codex 마켓플레이스에서 `.claude-plugin/marketplace.json`과 `plugins/machinebot-sangse-maker-mini/.claude-plugin/plugin.json`을 만든다. 같은 저장소를 Codex와 Claude Code가 같은 이름(`machinebot-sangse-maker-mini@machinebot-public`)과 버전으로 설치한다. 1.1.1까지는 Claude Code에서 "Marketplace file not found"로 설치되지 않았다.
+- 상시 연결: `machinebot-mini-setup`이 지금 호스트의 전역 지침에 쓴다(Codex `AGENTS.md`, Claude Code `CLAUDE.md`). 1.1.1은 Claude Code에서도 Codex 파일에 써서 켜졌다고 알리지만 적용되지 않았다.
+- README·시작 안내에 Claude Code 설치·업데이트·삭제와 호출 방법을 넣었다. 제작 동작과 연결 블록 내용은 바뀌지 않았다.
+
 ## 1.1.1 — 2026-11-14
 
 - 이름 정리: ‘정식판’을 ‘정식 버전’으로 바꿨다.
