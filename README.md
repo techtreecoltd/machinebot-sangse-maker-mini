@@ -67,7 +67,9 @@ claude plugin install machinebot-sangse-maker-mini@machinebot-public
 claude plugin list
 ```
 
-설치한 뒤 Claude Code를 다시 시작해야 스킬이 보입니다. 저장소를 내려받아 압축을 푼 폴더가 있으면 첫 줄의 주소 대신 그 폴더 경로를 넣어도 됩니다. Claude Code에는 내장 이미지 생성 기능이 없어서, 이미지 생성 도구를 따로 연결하지 않았다면 프롬프트와 구성표까지만 만들어 줍니다.
+설치한 뒤 Claude Code를 다시 시작해야 스킬이 보입니다. 저장소를 내려받아 압축을 푼 폴더가 있으면 첫 줄의 주소 대신 그 폴더 경로를 넣어도 됩니다.
+
+Claude Code에는 이미지 생성 기능이 없어서, Windows에서는 이 PC에 설치돼 ChatGPT 계정으로 로그인된 Codex로 이미지를 그립니다. 한 장에 30초에서 1분쯤 걸리고 내 ChatGPT(Codex) 사용량이 듭니다. Codex가 없거나 로그인돼 있지 않거나 macOS 등이면 프롬프트와 구성표까지 만들고 그 이유를 알려 줍니다.
 
 ## 사용하기
 
@@ -168,7 +170,7 @@ python scripts/trigger_eval.py
 
 ## 공개 배포 상태
 
-mini 1.2.0은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex와 Claude Code의 격리 설치를 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
+mini 1.3.0은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex와 Claude Code의 격리 설치를 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows에서 설치본으로 실제 이미지를 그려 확인했고, 실제 Claude Code 대화와 macOS에서는 확인하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
 
 ## 업데이트와 삭제
 
@@ -201,7 +203,7 @@ claude plugin uninstall machinebot-sangse-maker-mini@machinebot-public
 │  ├─ .claude-plugin/plugin.json      # Claude Code용 (자동 생성)
 │  ├─ assets/logo.png
 │  └─ skills/
-│     ├─ machinebot-sangse-maker-mini/   # 시작 창구 + 공통 참고 문서(references/)
+│     ├─ machinebot-sangse-maker-mini/   # 시작 창구 + 공통 참고 문서(references/) + Codex 이미지 스크립트(scripts/)
 │     ├─ machinebot-mini-detail-page/    # 상세페이지·FAQ·외국어 재제작 입구
 │     ├─ machinebot-mini-thumbnail/      # 썸네일 입구
 │     ├─ machinebot-mini-product-shots/  # 누끼·연출·기능 컷 입구
@@ -209,6 +211,8 @@ claude plugin uninstall machinebot-sangse-maker-mini@machinebot-public
 ├─ scripts/
 │  ├─ build.py                        # 검증과 ZIP 생성
 │  └─ trigger_eval.py                 # 스킬 호출률 평가
-├─ validation/                        # 평가 문장과 최근 결과
+├─ validation/                        # 평가 문장, 최근 결과, Codex 이미지 스크립트 테스트
 └─ dist/                              # 배포 ZIP
 ```
+
+`skills/machinebot-sangse-maker-mini/scripts/codex-image.ps1`과 `validation/test_codex_image.py`는 정식 버전 저장소(machinebot-sangse-maker)의 같은 파일이 원본입니다. 고칠 때는 정식 버전에서 고친 뒤 그대로 복사하고 두 파일의 SHA-256이 같은지 확인합니다. 테스트는 `python -m unittest discover -s validation -p "test_codex_image.py"`로 돌리며 이미지를 만들지 않습니다.

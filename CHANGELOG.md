@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 1.3.0 — 2026-12-02
+
+- Claude Code 이미지: 이미지 생성 도구가 없는 AI(Claude Code 등)에서는 Windows PC에 설치돼 ChatGPT 계정으로 로그인된 공식 Codex로 그린다(`references/codex-image.md`, `scripts/codex-image.ps1`). Codex를 읽기 전용·명령 실행 없음·플러그인 끔으로 불러 이미지 한 장만 만들게 하고, 결과 PNG를 사용자가 정한 경로로 옮긴다. 참고 사진 여러 장과 비율을 넘길 수 있다. 1.2.0까지는 Claude Code에서 프롬프트와 구성표까지만 만들었다.
+- Codex 실행 파일은 세 가지만 받는다: 진단용 `MACHINEBOT_CODEX`(존재하는 .exe만), 데스크톱 앱, PATH의 npm `@openai/codex`(node로 codex.js를 직접 실행). PATH에 놓인 다른 `codex.exe`는 쓰지 않는다. 스크립트는 로그인 확인 30초, 그리기 240초 안에 스스로 끝나며(호스트 명령 제한 5분 안), 시간을 넘기면 Codex 프로세스 트리를 끝내고 `TIMEOUT`을 낸다. 출력 줄은 UTF-8이고, 참고 사진은 세로줄(`|`)로 잇는다.
+- 첫 이미지 전에 한 번 "내 ChatGPT(Codex) 사용량으로 그린다"고 알린다. Codex가 없거나, 로그인돼 있지 않거나, API 키로 로그인돼 있거나, 사용량 한도에 걸리면 그 이유를 한 줄로 알리고 프롬프트와 구성표로 이어 간다. macOS 등 Windows가 아닌 환경은 지금처럼 프롬프트와 구성표까지다.
+- Codex·ChatGPT처럼 이미지 도구가 있는 호스트의 동작은 바뀌지 않았다.
+- 이미지를 만들지 않는 스크립트 테스트(`validation/test_codex_image.py`)를 넣었다. 스크립트와 테스트의 원본은 정식 버전 저장소다.
+
 ## 1.2.0 — 2026-12-01
 
 - 격차판: 격차의 머신 이커머스 코드 1.6.0부터 상세 메이커는 본체와 같은 설치 문장으로 들어오는 플러그인 `ecommerce-sangse-maker`다. 격차 회원에게는 이 mini가, 이커머스의 정석 수강생에게는 같은 이름의 정식 버전(2.x)이 들어가고, 판은 격차 서버가 계정을 보고 고른다. 격차판 매니페스트와 아이콘을 `gykcha/`에 두었다(소개 규격: 머신 이커머스 코드 `docs/plugin-intro.md`). `scripts/build.py`가 격차판 이름·버전·소개 칸을 검사한다.

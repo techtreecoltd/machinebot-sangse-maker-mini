@@ -21,6 +21,7 @@
 | 스킬 description | 수정 후 `scripts/trigger_eval.py`를 다시 돌려 결과를 갱신 |
 | 결과물 기본값 | `references/branches.md`, README 요청 표 |
 | 강의 링크 | `README.md`, 플러그인 `README.md`, `references/upgrade.md`의 격차 강의 주소를 함께 갱신 |
+| Codex로 그리기(이미지 도구 없는 호스트) | 허브 `references/codex-image.md`, `references/workflow.md`, `scripts/codex-image.ps1`·`validation/test_codex_image.py`(정식 버전 저장소가 원본, 바이트 그대로 복사), 두 README |
 | 격차판(`ecommerce-sangse-maker`) 이름·소개·아이콘 | `gykcha/plugin.json`, `gykcha/icon.svg`. 버전은 `plugin.json`과 같게(`scripts/build.py`가 검사) |
 
 `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, 맨 위 `.claude-plugin/marketplace.json`은 직접 고치지 않는다. `scripts/build.py`가 `plugin.json`과 `.agents/plugins/marketplace.json`에서 만든다. Claude Code 파일이 있어야 같은 저장소를 Claude Code에도 설치할 수 있다.
@@ -30,6 +31,7 @@
 ```powershell
 $env:PYTHONUTF8 = "1"
 python scripts/build.py
+python -m unittest discover -s validation -p "test_codex_image.py"
 ```
 
 스크립트는 다음 순서로 진행한다.
