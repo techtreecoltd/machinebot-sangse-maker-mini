@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.2.0 — 2026-12-01
+
+- 격차판: 격차의 머신 이커머스 코드 1.6.0부터 상세 메이커는 본체와 같은 설치 문장으로 들어오는 플러그인 `ecommerce-sangse-maker`다. 격차 회원에게는 이 mini가, 이커머스의 정석 수강생에게는 같은 이름의 정식 버전(2.x)이 들어가고, 판은 격차 서버가 계정을 보고 고른다. 격차판 매니페스트와 아이콘을 `gykcha/`에 두었다(소개 규격: 머신 이커머스 코드 `docs/plugin-intro.md`). `scripts/build.py`가 격차판 이름·버전·소개 칸을 검사한다.
+- 정식 버전 안내: "Standard·Pro 에디션에 들어 있다"를 "이커머스의 정석 수강생이 격차의 머신 이커머스 코드로 받는다", "격차에서 받은 mini는 수강을 시작하면 다음 업데이트 때 정식 버전으로 바뀐다"로 바꿨다.
+- 상시 연결: 전역 지침에 정식 버전 블록이 남아 있고 지금 판이 mini이면(수강이 끝나 mini로 바뀐 경우) 동의를 받아 그 블록을 mini 블록으로 바꾼다.
+- 제작 동작은 바뀌지 않았다.
+
 ## 1.1.2 — 2026-12-01
 
 - Claude Code 설치: `scripts/build.py`가 `plugin.json`과 Codex 마켓플레이스에서 `.claude-plugin/marketplace.json`과 `plugins/machinebot-sangse-maker-mini/.claude-plugin/plugin.json`을 만든다. 같은 저장소를 Codex와 Claude Code가 같은 이름(`machinebot-sangse-maker-mini@machinebot-public`)과 버전으로 설치한다. 1.1.1까지는 Claude Code에서 "Marketplace file not found"로 설치되지 않았다.

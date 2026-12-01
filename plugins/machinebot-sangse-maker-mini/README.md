@@ -17,6 +17,6 @@
 
 완성 결과 뒤에 작업과 관련된 정식 버전 차이를 대화당 최대 한 번 소개합니다. 강의 소개를 원하지 않으면 빼 달라고 말하면 됩니다. “정식 버전은 뭐가 달라?”, “강의는 어디서 봐?”라고 물어도 돼요. mini는 강의 가입 없이 계속 사용할 수 있습니다.
 
-정식 버전 머신봇 상세 메이커는 머신 이커머스 코드 Standard(이커머스의 정석 수강생용)·Pro(이커머스의 정석 BLACK 수강생용) 에디션에 들어 있습니다. mini는 지금 무료로 사용할 수 있어요. → [격차 · 이커머스의 정석 — 김머신](https://www.gykcha.com/html/class_detail.php?it_id=1673617370)
+정식 버전 머신봇 상세 메이커는 이커머스의 정석 수강생이 격차의 머신 이커머스 코드로 받습니다. mini는 지금 무료로 사용할 수 있어요. → [격차 · 이커머스의 정석 — 김머신](https://www.gykcha.com/html/class_detail.php?it_id=1673617370)
 
 설치와 점검 방법: https://github.com/techtreecoltd/machinebot-sangse-maker-mini
