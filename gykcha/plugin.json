@@ -1,0 +1,51 @@
+{
+  "name": "ecommerce-sangse-maker",
+  "version": "1.2.0",
+  "description": "제품 사진으로 썸네일, 누끼, 연출컷, 기능 설명 컷, 상세페이지를 만드는 머신봇 상세 메이커 mini입니다.",
+  "author": {
+    "name": "김머신",
+    "url": "https://github.com/techtreecoltd"
+  },
+  "homepage": "https://www.gykcha.com/html/machine_ecommerce.php",
+  "repository": "https://github.com/techtreecoltd/machinebot-sangse-maker-mini",
+  "keywords": [
+    "ecommerce",
+    "product-image",
+    "detail-page",
+    "thumbnail",
+    "korean-commerce"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "머신봇 상세 메이커 mini",
+    "shortDescription": "제품 사진으로 썸네일부터 상세페이지까지",
+    "longDescription": "제품 사진 한 장으로 쿠팡·스마트스토어용 썸네일, 흰 배경 누끼컷, 연출·실사용컷, 기능 설명 컷을 만듭니다. 6장 상세페이지와 FAQ 이미지를 만들고, 외국어 상세페이지를 한국어로 다시 만듭니다. 이미지를 만들 때마다 쓰는 AI의 이미지 사용량이 듭니다.",
+    "developerName": "김머신",
+    "category": "Productivity",
+    "capabilities": [
+      "Image generation",
+      "Image editing"
+    ],
+    "defaultPrompt": [
+      "이 제품 사진으로 메인 썸네일 한 장 만들어 주세요",
+      "이 제품으로 6장짜리 상세페이지를 만들어 주세요",
+      "흰 배경 누끼컷 한 장 만들어 주세요"
+    ],
+    "brandColor": "#111827",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/machinebot-mini-setup/SKILL.md"
+    }
+  },
+  "gykcha": {
+    "requires": [
+      "제품 사진 한 장 이상",
+      "이미지를 만들 수 있는 AI 앱(ChatGPT, Codex 등)"
+    ],
+    "updated": "2026-12-01",
+    "bundle": "mini"
+  }
+}
