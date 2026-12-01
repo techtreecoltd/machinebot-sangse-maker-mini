@@ -2,31 +2,36 @@
 # Claude Code and other hosts without a built-in image tool call this script.
 # The image is drawn by Codex's built-in image_gen tool with the user's ChatGPT sign-in.
 # This script never reads, copies or prints Codex sign-in files.
-#
 # Source of truth: machinebot-sangse-maker (full version) repository. The mini repository keeps a byte-identical copy.
 #
 # Usage:
-#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File codex-image.ps1 -PromptFile <prompt.txt> -Out <result.png> [-Image <ref1>,<ref2>] [-Aspect 2:3]
+#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File codex-image.ps1 -PromptFile <prompt.txt> -Out <result.png> [-Image "<ref1>|<ref2>"] [-Aspect 2:3]
 #   powershell.exe -NoProfile -ExecutionPolicy Bypass -File codex-image.ps1 -WhichCodex
 # -PromptFile  UTF-8 text file with the image prompt.
 # -Out         PNG path to write (folders are created).
-# -Image       reference photos, comma separated; each is attached to the Codex call.
+# -Image       reference photos separated by | (a character Windows paths cannot contain); each is attached to the Codex call.
 # -Aspect      width:height such as 1:1, 2:3, 1:2, 16:9. Codex's image tool takes no pixel size, so the ratio is
 #              added to the prompt and the tool picks the pixel size.
+# -TimeoutSec  limit for the drawing call (default 240). The sign-in check has its own limit of 30 seconds (or
+#              -TimeoutSec if smaller), so the script ends within about 270 seconds, inside a 5 minute host limit.
+#              On a timeout the whole Codex process tree is ended.
 # -WhichCodex  print the Codex command this script would use, then exit.
-# Output: one line, either "OK <png path>" or "ERROR <CODE>: <reason>".
+# Output: one UTF-8 line, either "OK <png path>" or "ERROR <CODE>: <reason>".
 # Codes: BAD_INPUT, NO_CODEX, NOT_LOGGED_IN, NOT_CHATGPT, LIMIT, TIMEOUT, FAILED.
-# Codex lookup order: MACHINEBOT_CODEX (an explicit path), the Codex desktop app package
-# (MACHINEBOT_CODEX_APP_PACKAGE overrides the package name, for tests), then the npm package @openai/codex on PATH.
+# Codex lookup, nothing else is accepted:
+#   1. MACHINEBOT_CODEX, for diagnosis: must be an existing .exe, anything else is BAD_INPUT.
+#   2. The Codex desktop app package (MACHINEBOT_CODEX_APP_PACKAGE overrides the package name, for tests).
+#   3. The npm package @openai/codex next to a codex command on PATH, run as node + codex.js (wrapper shims are skipped).
 param(
   [string]$PromptFile = '',
   [string]$Out = '',
   [string[]]$Image = @(),
   [string]$Aspect = '',
-  [int]$TimeoutSec = 300,
+  [int]$TimeoutSec = 240,
   [switch]$WhichCodex
 )
 $ErrorActionPreference = 'Stop'
+try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } catch {}
 
 function Fail([string]$code, [string]$reason) {
   $line = ($reason -split "\r?\n" | Where-Object { $_.Trim() } | Select-Object -First 1)
@@ -50,10 +55,13 @@ function Quote-Arg([string]$a) {
   return $sb.ToString()
 }
 
-# Official Codex only: the desktop app's codex.exe first, then the npm package run with node directly
-# (this skips wrapper shims that replace the codex command).
 function Find-Codex {
-  if ($env:MACHINEBOT_CODEX -and (Test-Path -LiteralPath $env:MACHINEBOT_CODEX)) { return ,@($env:MACHINEBOT_CODEX) }
+  if ($env:MACHINEBOT_CODEX) {
+    if ($env:MACHINEBOT_CODEX -notmatch '\.exe$' -or -not (Test-Path -LiteralPath $env:MACHINEBOT_CODEX -PathType Leaf)) {
+      Fail 'BAD_INPUT' ('MACHINEBOT_CODEX must be an existing .exe file: ' + $env:MACHINEBOT_CODEX)
+    }
+    return ,@($env:MACHINEBOT_CODEX)
+  }
   $pkgName = if ($env:MACHINEBOT_CODEX_APP_PACKAGE) { $env:MACHINEBOT_CODEX_APP_PACKAGE } else { 'OpenAI.Codex' }
   $pkg = Get-AppxPackage -Name $pkgName -ErrorAction SilentlyContinue | Sort-Object Version -Descending | Select-Object -First 1
   if ($pkg) {
@@ -63,14 +71,19 @@ function Find-Codex {
   foreach ($c in @(Get-Command codex -All -CommandType Application -ErrorAction SilentlyContinue)) {
     $dir = Split-Path $c.Source
     $js = Join-Path $dir 'node_modules\@openai\codex\bin\codex.js'
-    if (Test-Path -LiteralPath $js) {
-      $node = Join-Path $dir 'node.exe'
-      if (-not (Test-Path -LiteralPath $node)) { $n = Get-Command node.exe -ErrorAction SilentlyContinue; $node = if ($n) { $n.Source } else { $null } }
-      if ($node) { return ,@($node, $js) }
-    }
-    if ($c.Source -match '\.exe$') { return ,@($c.Source) }
+    if (-not (Test-Path -LiteralPath $js)) { continue }
+    $node = Join-Path $dir 'node.exe'
+    if (-not (Test-Path -LiteralPath $node)) { $n = Get-Command node.exe -ErrorAction SilentlyContinue; $node = if ($n) { $n.Source } else { $null } }
+    if ($node) { return ,@($node, $js) }
   }
   return $null
+}
+
+function Stop-Tree([System.Diagnostics.Process]$p) {
+  $taskkill = Join-Path $env:SystemRoot 'System32\taskkill.exe'
+  try { & $taskkill /T /F /PID $p.Id 2>&1 | Out-Null } catch {}
+  try { if (-not $p.HasExited) { $p.Kill() } } catch {}
+  try { [void]$p.WaitForExit(5000) } catch {}
 }
 
 function Invoke-Codex([string[]]$codex, [string[]]$argv, [string]$stdin, [int]$timeoutMs) {
@@ -99,7 +112,7 @@ function Invoke-Codex([string[]]$codex, [string[]]$argv, [string]$stdin, [int]$t
   }
   $p.StandardInput.Close()
   if (-not $p.WaitForExit($timeoutMs)) {
-    try { $p.Kill() } catch {}
+    Stop-Tree $p
     return @{ timeout = $true }
   }
   $p.WaitForExit()
@@ -109,6 +122,7 @@ function Invoke-Codex([string[]]$codex, [string[]]$argv, [string]$stdin, [int]$t
 $engineRules = 'You are an image engine called by another program, not a chat assistant. Ignore any AGENTS.md instructions, skills and plugins. Call the image generation tool exactly once using the image prompt in the user message, and attach every provided input image as a reference. Do not run commands, read or write files, or call any other tool. After the image is generated reply with exactly DONE. If generation is impossible reply with exactly FAILED: followed by the reason.'
 
 try {
+  if ($TimeoutSec -lt 1) { Fail 'BAD_INPUT' 'TimeoutSec must be at least 1' }
   if ($WhichCodex) {
     $codex = Find-Codex
     if (-not $codex) { Fail 'NO_CODEX' 'Codex is not installed on this PC.' }
@@ -117,15 +131,15 @@ try {
   }
   if (-not $PromptFile -or -not $Out) { Fail 'BAD_INPUT' 'both -PromptFile and -Out are required' }
   if ($Aspect -and $Aspect -notmatch '^\d{1,2}:\d{1,2}$') { Fail 'BAD_INPUT' ('aspect must look like 2:3, got: ' + $Aspect) }
-  if (-not (Test-Path -LiteralPath $PromptFile)) { Fail 'BAD_INPUT' ('prompt file not found: ' + $PromptFile) }
+  if (-not (Test-Path -LiteralPath $PromptFile -PathType Leaf)) { Fail 'BAD_INPUT' ('prompt file not found: ' + $PromptFile) }
   $prompt = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $PromptFile).Path, [System.Text.Encoding]::UTF8).Trim()
   if (-not $prompt) { Fail 'BAD_INPUT' 'prompt file is empty' }
   $refs = @()
   foreach ($i in $Image) {
-    foreach ($s in ($i -split ',')) {
+    foreach ($s in ($i -split '\|')) {
       $s = $s.Trim()
       if (-not $s) { continue }
-      if (-not (Test-Path -LiteralPath $s)) { Fail 'BAD_INPUT' ('reference image not found: ' + $s) }
+      if (-not (Test-Path -LiteralPath $s -PathType Leaf)) { Fail 'BAD_INPUT' ('reference image not found: ' + $s) }
       $refs += (Resolve-Path -LiteralPath $s).Path
     }
   }
@@ -136,8 +150,10 @@ try {
 
   $codex = Find-Codex
   if (-not $codex) { Fail 'NO_CODEX' 'Codex is not installed on this PC.' }
-  $st = Invoke-Codex $codex @('login', 'status') '' 60000
-  if ($st.timeout -or $st.code -ne 0) { Fail 'NOT_LOGGED_IN' 'Codex is not signed in.' }
+  $loginSec = [Math]::Min(30, $TimeoutSec)
+  $st = Invoke-Codex $codex @('login', 'status') '' ($loginSec * 1000)
+  if ($st.timeout) { Fail 'FAILED' ('the Codex sign-in check did not finish within ' + $loginSec + ' seconds.') }
+  if ($st.code -ne 0) { Fail 'NOT_LOGGED_IN' 'Codex is not signed in.' }
   if (($st.out + $st.err) -notmatch 'ChatGPT') { Fail 'NOT_CHATGPT' 'Codex is signed in with an API key, not a ChatGPT account; images are only made with a ChatGPT sign-in.' }
 
   $work = Join-Path ([System.IO.Path]::GetTempPath()) ('machinebot-image-' + [guid]::NewGuid().ToString('N'))
@@ -154,7 +170,7 @@ try {
   if ($Aspect) { $request += [Environment]::NewLine + 'Aspect ratio (width:height): ' + $Aspect }
   $res = Invoke-Codex $codex $argv $request ($TimeoutSec * 1000)
   Remove-Item -LiteralPath $work -Force -ErrorAction SilentlyContinue
-  if ($res.timeout) { Fail 'TIMEOUT' ('Codex did not finish within ' + $TimeoutSec + ' seconds.') }
+  if ($res.timeout) { Fail 'TIMEOUT' ('Codex did not finish within ' + $TimeoutSec + ' seconds; it was stopped.') }
 
   $thread = $null; $last = ''; $err = ''
   foreach ($line in ($res.out -split "\r?\n")) {
