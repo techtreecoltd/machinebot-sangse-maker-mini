@@ -1,6 +1,6 @@
 # 머신봇 상세 메이커 mini
 
-제품 사진을 올리면 쿠팡·스마트스토어에 바로 쓸 썸네일, 누끼컷, 연출컷, 기능 설명 컷, 상세페이지까지 만들어 주는 ChatGPT · Codex · Claude Code 플러그인입니다. 머신봇 상세 메이커의 공개 버전이에요.
+제품 사진을 올리면 쿠팡·스마트스토어에 바로 쓸 썸네일, 누끼컷, 연출컷, 기능 설명 컷, 상세페이지까지 만들어 주는 ChatGPT · Codex · Claude Code · Antigravity 플러그인입니다. 머신봇 상세 메이커의 공개 버전이에요.
 
 > **정식 버전 머신봇 상세 메이커**는 고객이 살 이유를 먼저 설계하고, 장면 구성과 구매 결정 FAQ까지 맞춰서 만듭니다. 정식 버전은 이커머스의 정석 수강생이 격차의 머신 이커머스 코드로 받습니다. mini는 지금 무료로 사용할 수 있어요. → [격차 · 이커머스의 정석 — 김머신](https://www.gykcha.com/html/class_detail.php?it_id=1673617370)
 
@@ -22,11 +22,12 @@
 
 ## 설치
 
-플러그인을 지원하는 ChatGPT 데스크톱 앱의 로컬 작업 환경, Codex, Claude Code에서 설치합니다. 이 저장소 하나에 Codex가 읽는 `.agents/plugins/marketplace.json`과 Claude Code가 읽는 `.claude-plugin/marketplace.json`이 함께 있어서, 두 호스트 모두 마켓플레이스 이름 `machinebot-public`, 플러그인 이름 `machinebot-sangse-maker-mini`로 설치합니다. 아래 방법 중 하나를 사용하세요. [공식 플러그인 설치 문서](https://developers.openai.com/plugins/build/plugins)를 기준으로 구성했습니다.
+플러그인을 지원하는 ChatGPT 데스크톱 앱의 로컬 작업 환경, Codex(`0.167.0` 이상), Claude Code(`2.1.309` 이상), Antigravity(`44.9.1` 이상)에서 설치합니다. 설치 전에 `codex --version`, `claude --version`으로 터미널 버전을 먼저 확인하세요. 이 저장소 하나에 Codex가 읽는 `.agents/plugins/marketplace.json`, Claude Code가 읽는 `.claude-plugin/marketplace.json`, Antigravity가 읽는 `.antigravity-plugin/plugin.json`이 함께 들어 있습니다. 아래 방법 중 하나를 사용하세요. [공식 플러그인 설치 문서](https://developers.openai.com/plugins/build/plugins)를 기준으로 구성했습니다.
 
-### 방법 1. 명령어 한 줄 (Codex CLI가 있을 때)
+### 방법 1. 명령어 한 줄 (Codex CLI `0.167.0` 이상)
 
 ```bash
+codex --version
 codex plugin marketplace add techtreecoltd/machinebot-sangse-maker-mini
 ```
 
@@ -59,17 +60,27 @@ codex plugin marketplace add techtreecoltd/machinebot-sangse-maker-mini
 
 4. ChatGPT 데스크톱 앱을 다시 열고 플러그인 디렉터리에서 설치합니다.
 
-### 방법 3. Claude Code
+### 방법 3. Claude Code (`2.1.309` 이상)
 
 ```bash
+claude --version
 claude plugin marketplace add techtreecoltd/machinebot-sangse-maker-mini
 claude plugin install machinebot-sangse-maker-mini@machinebot-public
 claude plugin list
 ```
 
-설치한 뒤 Claude Code를 다시 시작해야 스킬이 보입니다. 저장소를 내려받아 압축을 푼 폴더가 있으면 첫 줄의 주소 대신 그 폴더 경로를 넣어도 됩니다.
+설치한 뒤 Claude Code를 다시 시작해야 스킬이 보입니다. 저장소를 내려받아 압축을 푼 폴더가 있으면 주소 대신 그 폴더 경로를 넣어도 됩니다.
 
-Claude Code에는 이미지 생성 기능이 없어서, Windows에서는 이 PC에 설치돼 ChatGPT 계정으로 로그인된 Codex로 이미지를 그립니다. 한 장에 30초에서 1분쯤 걸리고 내 ChatGPT(Codex) 사용량이 듭니다. Codex가 없거나 로그인돼 있지 않거나 macOS 등이면 프롬프트와 구성표까지 만들고 그 이유를 알려 줍니다.
+Claude Code에는 자체 이미지 생성 기능이 없어서, Windows(`codex-image.ps1`)와 macOS·Linux(`codex-image.sh`) 모두 이 컴퓨터에 설치돼 ChatGPT 계정으로 로그인된 공식 Codex(`0.167.0` 이상)로 이미지를 그립니다. 한 장에 30초에서 1분쯤 걸리고 내 ChatGPT(Codex) 사용량이 듭니다. Codex가 없거나 버전이 오래됐거나(`0.167.0` 미만) 로그인돼 있지 않으면 프롬프트와 구성표까지 만들고 그 이유를 알려 줍니다.
+
+### 방법 4. Antigravity (`44.9.1` 이상)
+
+이 저장소(또는 `dist/machinebot-sangse-maker-mini-1.4.0.zip` 압축 해제본)의 `plugins/machinebot-sangse-maker-mini`(ZIP은 `machinebot-sangse-maker-mini`) 폴더를 개인 플러그인 경로에 복사합니다.
+
+- macOS / Linux: `~/.gemini/config/plugins/machinebot-sangse-maker-mini`
+- Windows: `%USERPROFILE%\.gemini\config\plugins\machinebot-sangse-maker-mini`
+
+Antigravity 자체 이미지 생성 도구로 바로 만들며, 참조 사진이 4장 이상일 때는 호스트 도구의 최대 3장 한도에 맞춰 꼭 필요한 3장(제품 기준 → 구도 참고 → 로고·인물·보조 각도)만 골라 넣습니다.
 
 ## 사용하기
 
@@ -85,7 +96,7 @@ Claude Code에는 이미지 생성 기능이 없어서, Windows에서는 이 PC�
 $machinebot-sangse-maker-mini 이 제품으로 상세페이지 6장 만들어 줘
 ```
 
-**Claude Code:** 평소 말로 요청하면 스킬 설명을 보고 알맞은 스킬을 고릅니다. 빠지면 요청에 스킬 이름을 함께 적습니다.
+**Claude Code · Antigravity:** 평소 말로 요청하면 스킬 설명을 보고 알맞은 스킬을 고릅니다. 빠지면 요청에 스킬 이름을 함께 적습니다.
 
 ```text
 machinebot-sangse-maker-mini로 이 제품 상세페이지 6장 만들어 줘
@@ -123,7 +134,7 @@ machinebot-sangse-maker-mini로 이 제품 상세페이지 6장 만들어 줘
 
 ### 상시 연결 (권장)
 
-설정을 지원하는 호스트에서는 설치 후 안내를 따르거나, `$machinebot-mini-setup 상시 연결 켜 줘`(Claude Code에서는 "machinebot-mini-setup으로 상시 연결 켜 줘")라고 요청하세요. 동의 후 지금 쓰는 호스트의 전역 지침 파일에 짧은 연결 블록을 추가합니다. Codex는 `~/.codex/AGENTS.md`(`CODEX_HOME`이 있으면 그 폴더, `AGENTS.override.md`가 있으면 그 파일), Claude Code는 `~/.claude/CLAUDE.md`(`CLAUDE_CONFIG_DIR`이 있으면 그 폴더)입니다. 적용되는 로컬 작업 환경의 새 대화에서 사용하며, ChatGPT 웹·모바일 전체에 적용되는 설정은 아닙니다. 끄려면 "상시 연결 해제"라고 요청하세요.
+설정을 지원하는 호스트에서는 설치 후 안내를 따르거나, `$machinebot-mini-setup 상시 연결 켜 줘`(Claude Code·Antigravity에서는 "machinebot-mini-setup으로 상시 연결 켜 줘")라고 요청하세요. 동의 후 지금 쓰는 호스트의 전역 지침 파일에 짧은 연결 블록을 추가합니다. Codex는 `~/.codex/AGENTS.md`(`CODEX_HOME`이 있으면 그 폴더, `AGENTS.override.md`가 있으면 그 파일), Claude Code는 `~/.claude/CLAUDE.md`(`CLAUDE_CONFIG_DIR`이 있으면 그 폴더), Antigravity는 `~/.gemini/AGENTS.md`입니다. 적용되는 로컬 작업 환경의 새 대화에서 사용하며, ChatGPT 웹·모바일 전체에 적용되는 설정은 아닙니다. 끄려면 "상시 연결 해제"라고 요청하세요.
 
 ### 호출률 점검
 
@@ -170,7 +181,7 @@ python scripts/trigger_eval.py
 
 ## 공개 배포 상태
 
-mini 1.3.0은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex와 Claude Code의 격리 설치를 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows에서 설치본으로 실제 이미지를 그려 확인했고, 실제 Claude Code 대화와 macOS에서는 확인하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
+mini 1.4.0은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex·Claude Code·Antigravity의 플러그인 인식을 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows(`codex-image.ps1`)와 POSIX `sh`(`codex-image.sh`) 계약 테스트로 검증했고, 실제 macOS 데스크톱 앱에서는 아직 실측하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
 
 ## 업데이트와 삭제
 
@@ -189,6 +200,11 @@ claude plugin uninstall machinebot-sangse-maker-mini@machinebot-public
 
 앞의 두 줄이 업데이트, 마지막 줄이 삭제입니다. 업데이트한 뒤에는 Claude Code를 다시 시작합니다.
 
+Antigravity:
+
+- 업데이트: 새 버전의 `plugins/machinebot-sangse-maker-mini`(ZIP은 최상위 `machinebot-sangse-maker-mini`) 폴더로 `~/.gemini/config/plugins/machinebot-sangse-maker-mini`(Windows `%USERPROFILE%\.gemini\config\plugins\machinebot-sangse-maker-mini`)를 덮어쓴 뒤 새 대화를 엽니다.
+- 삭제: Antigravity의 Customizations 화면에서 삭제하거나 `~/.gemini/config/plugins/machinebot-sangse-maker-mini` 폴더를 지웁니다.
+
 직접 복사한 경우에는 폴더를 새 버전으로 바꾸고 앱을 다시 엽니다.
 
 ## 폴더 구조
@@ -201,6 +217,7 @@ claude plugin uninstall machinebot-sangse-maker-mini@machinebot-public
 │  ├─ plugin.json                     # 플러그인 정보
 │  ├─ .codex-plugin/plugin.json       # 이전 버전 앱 호환용 (자동 생성)
 │  ├─ .claude-plugin/plugin.json      # Claude Code용 (자동 생성)
+│  ├─ .antigravity-plugin/plugin.json # Antigravity용 (자동 생성)
 │  ├─ assets/logo.png
 │  └─ skills/
 │     ├─ machinebot-sangse-maker-mini/   # 시작 창구 + 공통 참고 문서(references/) + Codex 이미지 스크립트(scripts/)
@@ -215,4 +232,4 @@ claude plugin uninstall machinebot-sangse-maker-mini@machinebot-public
 └─ dist/                              # 배포 ZIP
 ```
 
-`skills/machinebot-sangse-maker-mini/scripts/codex-image.ps1`과 `validation/test_codex_image.py`는 정식 버전 저장소(machinebot-sangse-maker)의 같은 파일이 원본입니다. 고칠 때는 정식 버전에서 고친 뒤 그대로 복사하고 두 파일의 SHA-256이 같은지 확인합니다. 테스트는 `python -m unittest discover -s validation -p "test_codex_image.py"`로 돌리며 이미지를 만들지 않습니다.
+`skills/machinebot-sangse-maker-mini/scripts/codex-image.ps1`·`codex-image.sh`와 `validation/test_codex_image.py`는 정식 버전 저장소(machinebot-sangse-maker)의 같은 파일이 원본입니다. 고칠 때는 정식 버전에서 고친 뒤 그대로 복사하고 세 파일의 SHA-256이 같은지 확인합니다. 테스트는 `python -m unittest discover -s validation -p "test_codex_image.py"`로 돌리며 이미지를 만들지 않습니다.
