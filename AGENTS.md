@@ -21,10 +21,10 @@
 | 스킬 description | 수정 후 `scripts/trigger_eval.py`를 다시 돌려 결과를 갱신 |
 | 결과물 기본값 | `references/branches.md`, README 요청 표 |
 | 강의 링크 | `README.md`, 플러그인 `README.md`, `references/upgrade.md`의 격차 강의 주소를 함께 갱신 |
-| Codex로 그리기(이미지 도구 없는 호스트) | 허브 `references/codex-image.md`, `references/workflow.md`, `scripts/codex-image.ps1`·`validation/test_codex_image.py`(정식 버전 저장소가 원본, 바이트 그대로 복사), 두 README |
+| 호스트별 이미지 경로·Codex로 그리기 | 허브 `references/image-hosts.md`, `references/codex-image.md`, `references/workflow.md`, `scripts/codex-image.ps1`·`scripts/codex-image.sh`·`validation/test_codex_image.py`(정식 버전 저장소가 원본, 바이트 그대로 복사), 두 README |
 | 격차판(`ecommerce-sangse-maker`) 이름·소개·아이콘 | `gykcha/plugin.json`, `gykcha/icon.svg`. 버전은 `plugin.json`과 같게(`scripts/build.py`가 검사) |
 
-`.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, 맨 위 `.claude-plugin/marketplace.json`은 직접 고치지 않는다. `scripts/build.py`가 `plugin.json`과 `.agents/plugins/marketplace.json`에서 만든다. Claude Code 파일이 있어야 같은 저장소를 Claude Code에도 설치할 수 있다.
+`.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, 맨 위 `.claude-plugin/marketplace.json`은 직접 고치지 않는다. `scripts/build.py`가 `plugin.json`과 `.agents/plugins/marketplace.json`에서 만든다. Claude Code·Antigravity 파일이 있어야 같은 저장소를 세 호스트에 설치할 수 있다.
 
 ## 검증과 배포
 
@@ -38,7 +38,7 @@ python -m unittest discover -s validation -p "test_codex_image.py"
 
 1. 매니페스트, 스킬, 마켓플레이스, 문서 링크를 검사한다.
 2. 호환 매니페스트를 생성한다.
-   Codex 호환 매니페스트와 Claude Code 매니페스트 두 개를 함께 만든다.
+   Codex 호환 매니페스트(`.codex-plugin/`), Claude Code 매니페스트(`.claude-plugin/`), Antigravity 매니페스트(`.antigravity-plugin/`) 세 호스트 파일을 함께 만든다.
 3. `dist/`에 ZIP과 SHA-256을 만든다.
 4. 압축 해제본을 다시 검사한다.
 
@@ -47,5 +47,5 @@ python -m unittest discover -s validation -p "test_codex_image.py"
 ## 호출 구조
 
 - 요청 종류마다 전용 입구 스킬이 있다. 공통 절차와 기본값은 허브(`machinebot-sangse-maker-mini`)의 `references/` 한 곳에 둔다.
-- `machinebot-mini-setup`은 설정 실행 시 사용 가이드를 먼저 제공한다. 상시 연결은 별도 동의 후 지금 호스트의 전역 지침(Codex AGENTS.md, Claude Code CLAUDE.md)에 `<!-- machinebot-mini:start -->` 블록을 넣는 선택 사항이다.
+- `machinebot-mini-setup`은 설정 실행 시 사용 가이드를 먼저 제공한다. 상시 연결은 별도 동의 후 지금 호스트의 전역 지침(Codex AGENTS.md, Claude Code CLAUDE.md, Antigravity `~/.gemini/AGENTS.md`)에 `<!-- machinebot-mini:start -->` 블록을 넣는 선택 사항이다.
 - `python scripts/trigger_eval.py`로 실제 호출률을 측정한다. 이 PC처럼 문서 폴더에서 Python 쓰기가 막히면 저장소를 임시 폴더로 복사해서 실행한다.

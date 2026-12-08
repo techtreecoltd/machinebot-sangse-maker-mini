@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.4.0 — 2026-12-08
+
+- 호스트별 이미지 경로 표(`references/image-hosts.md`): Codex·ChatGPT 자체 도구, Antigravity 자체 도구(참조 사진 최대 3장 한도와 3장 고르기 규칙), Claude Code 등 자체 이미지 도구가 없는 호스트에서 같은 컴퓨터의 Codex 호출, 모두 불가 시 프롬프트·구성표 전달을 한 표로 정리하고 `SKILL.md`·`workflow.md`가 이 표를 가리키게 했다.
+- macOS·Linux용 `scripts/codex-image.sh`와 Codex 최소 버전(`0.167.0` 이상) 확인: Windows용 `codex-image.ps1`과 같은 계약(버전·로그인 확인 30초, 그리기 240초, 타임아웃 시 프로세스 트리 종료, 공식 앱·npm 실행 파일 검증)을 갖는 POSIX `sh` 스크립트를 더하고, 두 스크립트 모두 `0.167.0` 미만이면 `ERROR OLD_CODEX`와 업데이트 안내를 내고 멈추게 했다. `codex-image.md`의 "macOS면 프롬프트와 구성표로" 문장을 Windows·macOS·Linux 명령으로 바꿨다.
+- Antigravity 지원: `scripts/build.py`가 `.antigravity-plugin/plugin.json`을 생성·검증하고, `machinebot-mini-setup`의 상시 연결이 Antigravity 전역 지침(`~/.gemini/AGENTS.md`)도 지원한다.
+- `validation/test_codex_image.py`에 `OLD_CODEX`와 `codex-image.sh` 테스트를 추가했다(정식 버전 저장소와 세 파일 모두 바이트 일치).
+
 ## 1.3.0 — 2026-12-02
 
 - Claude Code 이미지: 이미지 생성 도구가 없는 AI(Claude Code 등)에서는 Windows PC에 설치돼 ChatGPT 계정으로 로그인된 공식 Codex로 그린다(`references/codex-image.md`, `scripts/codex-image.ps1`). Codex를 읽기 전용·명령 실행 없음·플러그인 끔으로 불러 이미지 한 장만 만들게 하고, 결과 PNG를 사용자가 정한 경로로 옮긴다. 참고 사진 여러 장과 비율을 넘길 수 있다. 1.2.0까지는 Claude Code에서 프롬프트와 구성표까지만 만들었다.

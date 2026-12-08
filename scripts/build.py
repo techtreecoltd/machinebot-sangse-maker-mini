@@ -147,6 +147,34 @@ def check_claude_code(plugin_dir: Path, manifest: dict):
             err(f".claude-plugin/plugin.json: {key}가 plugin.json과 다름")
 
 
+def write_antigravity(plugin_dir: Path, manifest: dict):
+    """Antigravity 매니페스트(.antigravity-plugin/plugin.json)를 plugin.json 에서 만든다."""
+    ui = manifest["extensions"]["com.openai"]["interface"]
+    agy = {
+        "name": manifest["name"],
+        "version": manifest["version"],
+        "description": manifest["description"],
+        "author": manifest["author"],
+    }
+    for key in ("homepage", "repository"):
+        if key in manifest:
+            agy[key] = manifest[key]
+    logo = ui.get("logo", "")
+    if logo:
+        agy["logo"] = logo[2:] if logo.startswith("./") else logo
+    prompts = ui.get("defaultPrompt", [])
+    if prompts:
+        agy["suggestedPrompts"] = prompts
+    write_json(plugin_dir / ".antigravity-plugin" / "plugin.json", agy)
+
+
+def check_antigravity(plugin_dir: Path, manifest: dict):
+    agy = json.loads((plugin_dir / ".antigravity-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    for key in ("name", "version", "description"):
+        if agy.get(key) != manifest.get(key):
+            err(f".antigravity-plugin/plugin.json: {key}가 plugin.json과 다름")
+
+
 def check_marketplace():
     mp = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
     for entry in mp.get("plugins", []):
@@ -226,6 +254,11 @@ def main():
 
     write_compat(plugin_dir, manifest)
     write_claude_code(plugin_dir, manifest)
+    write_antigravity(plugin_dir, manifest)
+    for sh_file in plugin_dir.rglob("*.sh"):
+        raw = sh_file.read_bytes()
+        if b"\r\n" in raw:
+            sh_file.write_bytes(raw.replace(b"\r\n", b"\n"))
     name, version = manifest["name"], manifest["version"]
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
@@ -243,6 +276,7 @@ def main():
         z.extractall(check_dir)
     check_plugin(check_dir / name)
     check_claude_code(check_dir / name, manifest)
+    check_antigravity(check_dir / name, manifest)
     check_links(check_dir / name, warn=False)
     shutil.rmtree(check_dir, ignore_errors=True)
     if errors:

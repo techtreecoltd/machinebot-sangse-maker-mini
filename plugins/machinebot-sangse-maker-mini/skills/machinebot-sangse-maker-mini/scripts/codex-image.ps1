@@ -17,7 +17,8 @@
 #              On a timeout the whole Codex process tree is ended.
 # -WhichCodex  print the Codex command this script would use, then exit.
 # Output: one UTF-8 line, either "OK <png path>" or "ERROR <CODE>: <reason>".
-# Codes: BAD_INPUT, NO_CODEX, NOT_LOGGED_IN, NOT_CHATGPT, LIMIT, TIMEOUT, FAILED.
+# Codes: BAD_INPUT, NO_CODEX, OLD_CODEX, NOT_LOGGED_IN, NOT_CHATGPT, LIMIT, TIMEOUT, FAILED.
+# Minimum Codex CLI version: 0.167.0 (older 0.144.x releases fail on model catalog parsing and lack current flags).
 # Codex lookup, nothing else is accepted:
 #   1. MACHINEBOT_CODEX, for diagnosis: must be an existing .exe, anything else is BAD_INPUT.
 #   2. The Codex desktop app package (MACHINEBOT_CODEX_APP_PACKAGE overrides the package name, for tests).
@@ -151,7 +152,20 @@ try {
   $codex = Find-Codex
   if (-not $codex) { Fail 'NO_CODEX' 'Codex is not installed on this PC.' }
   $loginSec = [Math]::Min(30, $TimeoutSec)
-  $st = Invoke-Codex $codex @('login', 'status') '' ($loginSec * 1000)
+  $sw = [System.Diagnostics.Stopwatch]::StartNew()
+  $ver = Invoke-Codex $codex @('--version') '' ($loginSec * 1000)
+  if ($ver.timeout) { Fail 'FAILED' ('the Codex version check did not finish within ' + $loginSec + ' seconds.') }
+  $verText = ($ver.out + ' ' + $ver.err).Trim()
+  if ($ver.code -ne 0 -or $verText -notmatch '(\d+)\.(\d+)\.(\d+)') {
+    Fail 'FAILED' 'could not read Codex version.'
+  }
+  $vMaj = [int]$Matches[1]; $vMin = [int]$Matches[2]; $vPat = [int]$Matches[3]
+  $isNewEnough = ($vMaj -gt 0) -or ($vMaj -eq 0 -and $vMin -gt 167) -or ($vMaj -eq 0 -and $vMin -eq 167 -and $vPat -ge 0)
+  if (-not $isNewEnough) {
+    Fail 'OLD_CODEX' ('Codex ' + $vMaj + '.' + $vMin + '.' + $vPat + ' is too old (need 0.167.0 or newer; update the Codex app or run npm i -g @openai/codex@latest).')
+  }
+  $remainMs = [Math]::Max(1000, ($loginSec * 1000) - [int]$sw.ElapsedMilliseconds)
+  $st = Invoke-Codex $codex @('login', 'status') '' $remainMs
   if ($st.timeout) { Fail 'FAILED' ('the Codex sign-in check did not finish within ' + $loginSec + ' seconds.') }
   if ($st.code -ne 0) { Fail 'NOT_LOGGED_IN' 'Codex is not signed in.' }
   if (($st.out + $st.err) -notmatch 'ChatGPT') { Fail 'NOT_CHATGPT' 'Codex is signed in with an API key, not a ChatGPT account; images are only made with a ChatGPT sign-in.' }
