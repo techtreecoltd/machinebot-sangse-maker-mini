@@ -2,6 +2,8 @@
 
 제품 사진으로 썸네일, 누끼컷, 연출컷, 기능 설명 컷, 상세페이지를 만드는 ChatGPT · Codex · Claude Code · Antigravity 플러그인입니다.
 
+사진을 만들기 전에 구도만 확인하려면 사진을 첨부하고 “대표 사진에서 어떤 글자와 색을 살려야 할까?”라고 물어보세요. 사진을 보고 바로 답합니다.
+
 - ChatGPT: `@`를 입력하고 **머신봇 상세 메이커 mini**를 고른 뒤 "이 사진으로 메인 썸네일 만들어 줘"처럼 요청합니다.
 - Codex: `$machinebot-sangse-maker-mini 이 제품으로 상세페이지 6장 만들어 줘`
 - Claude Code: "machinebot-sangse-maker-mini로 이 제품 상세페이지 6장 만들어 줘"처럼 평소 말로 요청합니다. Claude Code에는 자체 이미지 생성 기능이 없어서, Windows(`codex-image.ps1`)와 macOS·Linux(`codex-image.sh`)에서 이 컴퓨터의 공식 Codex(`0.167.0` 이상, ChatGPT 계정 로그인)로 그립니다. 그럴 수 없으면 프롬프트와 구성표까지 드립니다.
