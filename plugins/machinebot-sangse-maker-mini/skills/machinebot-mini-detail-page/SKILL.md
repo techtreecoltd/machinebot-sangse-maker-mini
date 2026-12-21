@@ -7,5 +7,5 @@ description: 머신봇 상세 메이커 mini의 상세페이지 제작. 상세�
 
 머신봇 상세 메이커 mini로 상세페이지를 만든다. 사용자의 언어로 답하고, 사용자의 지시가 기본값보다 우선한다.
 
-1. [상세페이지](../machinebot-sangse-maker-mini/references/detail-page.md)에서 제품 사진과 판매 정보를 대조하고 구매자가 궁금한 순서로 구성표를 한 번 확인받는다. FAQ 한 장, 외국어 재제작도 같은 문서를 따른다.
+1. [상세페이지](../machinebot-sangse-maker-mini/references/detail-page.md)에서 제품 사진과 판매 정보를 대조하고 필요한 설명과 비교를 골라 분량을 정한다. FAQ 한 장, 외국어 재제작도 같은 문서를 따른다.
 2. [작업 흐름](../machinebot-sangse-maker-mini/references/workflow.md)에 따라 장마다 한 장씩 생성하고 확인해 전달한다.
