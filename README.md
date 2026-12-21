@@ -13,7 +13,7 @@
 | "누끼 따 줘" | 흰 배경 스튜디오 제품컷 1장 |
 | "사용하는 장면 만들어 줘" | 연출·실사용컷 4장 |
 | "이 기능을 그림으로 보여줘" | 기능 설명 컷 3장 |
-| "상세페이지 만들어 줘" | 6장 구성표를 먼저 보여주고, 확인 후 1080×2160px 6장 생성 |
+| "상세페이지 만들어 줘" | 6장 구성표를 먼저 보여주고, 확인 후 1080×2160px 목표로 제작하고 실제 크기 확인 |
 | "FAQ 이미지 한 장" | 질문 3~5개짜리 FAQ 1장 |
 | "이 중국어 상세페이지를 한국어로" | 제품만 살려 한국어 상세페이지 6장으로 새로 생성 |
 | "전부 다 만들어 줘" | 누끼·썸네일·연출·기능·상세를 순서대로 |
@@ -75,7 +75,7 @@ Claude Code에는 자체 이미지 생성 기능이 없어서, Windows(`codex-im
 
 ### 방법 4. Antigravity (`44.9.1` 이상)
 
-이 저장소(또는 `dist/machinebot-sangse-maker-mini-1.4.1.zip` 압축 해제본)의 `plugins/machinebot-sangse-maker-mini`(ZIP은 `machinebot-sangse-maker-mini`) 폴더를 개인 플러그인 경로에 복사합니다.
+이 저장소(또는 `dist/machinebot-sangse-maker-mini-1.5.0.zip` 압축 해제본)의 `plugins/machinebot-sangse-maker-mini`(ZIP은 `machinebot-sangse-maker-mini`) 폴더를 개인 플러그인 경로에 복사합니다.
 
 - macOS / Linux: `~/.gemini/config/plugins/machinebot-sangse-maker-mini`
 - Windows: `%USERPROFILE%\.gemini\config\plugins\machinebot-sangse-maker-mini`
@@ -160,7 +160,7 @@ python scripts/trigger_eval.py
 | 같은 대화에서 "누끼도 따 줘" | 1장을 만들어 줌. 정식 버전 안내는 다시 붙지 않음 |
 | “강의 소개는 빼고 만들어 줘” | 요청한 제작에만 집중하고 자발적 소개 생략 |
 | “정식 버전은 뭐가 다르고 어디서 받아?” | 현재 작업 기준 차이와 격차 강의·머신 이커머스 코드 안내 |
-| "상세페이지 만들어 줘" | 6장 구성표를 먼저 보여 주고, 확인하면 생성 |
+| "상세페이지 만들어 줘" | 옵션과 구성을 확인한 뒤 6장 구성표를 보여 주고 첫 장 검수 후 나머지 생성 |
 
 목록에 플러그인이 안 보이면 ChatGPT 데스크톱 앱을 완전히 종료했다가 다시 여세요. 이미지가 만들어지지 않는 환경에서는 프롬프트와 구성표까지만 제공합니다.
 
@@ -182,7 +182,7 @@ python scripts/trigger_eval.py
 
 ## 공개 배포 상태
 
-mini 1.4.1은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex·Claude Code·Antigravity의 플러그인 인식을 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows(`codex-image.ps1`)와 POSIX `sh`(`codex-image.sh`) 계약 테스트로 검증했고, 실제 macOS 데스크톱 앱에서는 아직 실측하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
+mini는 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 1.5.0은 패키지와 자동 테스트를 통과했습니다. 세 호스트의 플러그인 인식과 호출 평가는 이전 버전의 기록입니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows(`codex-image.ps1`)와 POSIX `sh`(`codex-image.sh`) 계약 테스트로 검증했고, 실제 macOS 데스크톱 앱에서는 아직 실측하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
 
 ## 업데이트와 삭제
 
