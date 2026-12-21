@@ -75,7 +75,7 @@ Claude Code에는 자체 이미지 생성 기능이 없어서, Windows(`codex-im
 
 ### 방법 4. Antigravity (`44.9.1` 이상)
 
-이 저장소(또는 `dist/machinebot-sangse-maker-mini-1.4.0.zip` 압축 해제본)의 `plugins/machinebot-sangse-maker-mini`(ZIP은 `machinebot-sangse-maker-mini`) 폴더를 개인 플러그인 경로에 복사합니다.
+이 저장소(또는 `dist/machinebot-sangse-maker-mini-1.4.1.zip` 압축 해제본)의 `plugins/machinebot-sangse-maker-mini`(ZIP은 `machinebot-sangse-maker-mini`) 폴더를 개인 플러그인 경로에 복사합니다.
 
 - macOS / Linux: `~/.gemini/config/plugins/machinebot-sangse-maker-mini`
 - Windows: `%USERPROFILE%\.gemini\config\plugins\machinebot-sangse-maker-mini`
@@ -155,6 +155,7 @@ python scripts/trigger_eval.py
 | 설치 후 설정 실행 / “처음인데 어떻게 써?” | 사진 준비·요청 예시·수정 방법 안내. 전역 설정은 선택 사항 |
 | "어떻게 써?" | 만들 수 있는 것과 요청 예시를 알려 줌. 이미지는 만들지 않음 |
 | 스킬 이름 없이 "상페 6장 뽑아 줘" | 상세페이지 스킬이 바로 연결되고, 구성표나 사진 요청으로 시작 |
+| 제품 사진 + "대표 사진으로 쓰기 전에 구도만 봐 줘" | 사진에서 읽히는 글자와 살릴 색, 바꿀 구도를 설명합니다. 제작용 파일 접근이나 이미지 생성은 필요 없습니다. |
 | 제품 사진 + "메인 썸네일 만들어 줘" | 질문 없이 1장을 만들어 보여 주고, 끝에 정식 버전 안내가 한 줄 붙음 |
 | 같은 대화에서 "누끼도 따 줘" | 1장을 만들어 줌. 정식 버전 안내는 다시 붙지 않음 |
 | “강의 소개는 빼고 만들어 줘” | 요청한 제작에만 집중하고 자발적 소개 생략 |
@@ -181,7 +182,7 @@ python scripts/trigger_eval.py
 
 ## 공개 배포 상태
 
-mini 1.4.0은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex·Claude Code·Antigravity의 플러그인 인식을 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows(`codex-image.ps1`)와 POSIX `sh`(`codex-image.sh`) 계약 테스트로 검증했고, 실제 macOS 데스크톱 앱에서는 아직 실측하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
+mini 1.4.1은 정리된 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 패키지 검증과 Codex 호출 평가를 수행했고, Codex·Claude Code·Antigravity의 플러그인 인식을 확인했습니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows(`codex-image.ps1`)와 POSIX `sh`(`codex-image.sh`) 계약 테스트로 검증했고, 실제 macOS 데스크톱 앱에서는 아직 실측하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
 
 ## 업데이트와 삭제
 
