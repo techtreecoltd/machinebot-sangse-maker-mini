@@ -15,7 +15,7 @@
 | "누끼 따 줘" | 흰 배경 스튜디오 제품컷 1장 |
 | "사용하는 장면 만들어 줘" | 연출·실사용컷 4장 |
 | "이 기능을 그림으로 보여줘" | 기능 설명 컷 3장 |
-| "상세페이지 만들어 줘" | 상품에 맞는 구성표를 먼저 보여주고, 확인 후 내용에 맞춰 제작하고 크기와 가독성 확인 |
+| "상세페이지 만들어 줘" | 파는 이유와 특징 요약, 특징별 설명, 비교 장표를 담은 구성표를 먼저 보여주고 확인 후 제작 |
 | "FAQ 이미지 한 장" | 필요한 질문만 담은 FAQ 1장 |
 | "이 중국어 상세페이지를 한국어로" | 제품만 살려 한국어 상세페이지으로 새로 생성 |
 | "전부 다 만들어 줘" | 누끼·썸네일·연출·기능·상세를 순서대로 |
@@ -77,7 +77,7 @@ Claude Code에는 자체 이미지 생성 기능이 없어서, Windows(`codex-im
 
 ### 방법 4. Antigravity (`44.9.1` 이상)
 
-이 저장소(또는 `dist/machinebot-sangse-maker-mini-1.6.1.zip` 압축 해제본)의 `plugins/machinebot-sangse-maker-mini`(ZIP은 `machinebot-sangse-maker-mini`) 폴더를 개인 플러그인 경로에 복사합니다.
+이 저장소(또는 `dist/machinebot-sangse-maker-mini-1.7.0.zip` 압축 해제본)의 `plugins/machinebot-sangse-maker-mini`(ZIP은 `machinebot-sangse-maker-mini`) 폴더를 개인 플러그인 경로에 복사합니다.
 
 - macOS / Linux: `~/.gemini/config/plugins/machinebot-sangse-maker-mini`
 - Windows: `%USERPROFILE%\.gemini\config\plugins\machinebot-sangse-maker-mini`
@@ -184,7 +184,7 @@ python scripts/trigger_eval.py
 
 ## 공개 배포 상태
 
-mini는 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 1.6.1은 패키지와 자동 테스트를 통과했습니다. 세 호스트의 플러그인 인식과 호출 평가는 이전 버전의 기록입니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows(`codex-image.ps1`)와 POSIX `sh`(`codex-image.sh`) 계약 테스트로 검증했고, 실제 macOS 데스크톱 앱에서는 아직 실측하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
+mini는 공개 파일만 담은 독립 저장소입니다. 정식 버전 프롬프트·이전 커밋·백업 파일은 포함하지 않습니다. 1.7.0은 패키지와 자동 테스트를 통과했습니다. 세 호스트의 플러그인 인식과 호출 평가는 이전 버전의 기록입니다. ChatGPT 데스크톱 UI에서의 최종 실사용 검증은 아직 하지 않았습니다. Claude Code용 Codex 이미지 스크립트는 Windows(`codex-image.ps1`)와 POSIX `sh`(`codex-image.sh`) 계약 테스트로 검증했고, 실제 macOS 데스크톱 앱에서는 아직 실측하지 않았습니다. 격차 강의 페이지로 연결하며, 이메일 수집은 연동하지 않았습니다. 격차의 머신 이커머스 코드로 받은 mini(`ecommerce-sangse-maker`)는 수강을 시작하면 격차 서버가 정식 버전으로 바꿔 내줍니다. 이 공개 저장소에서 설치한 mini는 그대로 mini입니다.
 
 ## 업데이트와 삭제
 
